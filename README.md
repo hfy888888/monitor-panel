@@ -40,3 +40,5 @@ curl -sL https://raw.githubusercontent.com/hfy888888/monitor-panel/main/onekey.s
 ```bash
 curl -sL https://raw.githubusercontent.com/hfy888888/monitor-panel/main/uninstall.sh | bash
 ```
+
+![预览2](preview2.png)
