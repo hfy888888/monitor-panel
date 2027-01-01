@@ -106,7 +106,7 @@ pre{white-space:pre-wrap;font-size:11px;color:#f9a8d4;background:rgba(2,6,23,.55
 .unlock{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .ub{font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:2px 10px;background:rgba(15,23,42,.45);color:#94a3b8}
 .ub.ok{color:#4ade80;border-color:rgba(74,222,128,.5)}.ub.no{color:#f87171;border-color:rgba(248,113,113,.5)}.ub.mid{color:#fbbf24;border-color:rgba(251,191,36,.5)}
-</style></head><body><h1>🌸 服务器监控 <small id=t style="color:#f472b6"></small></h1><button class=addbtn onclick="addSrv()">＋ 添加服务器</button><div class=install id=installBox style="display:none">新机 root 执行这条命令，装好自动出现在面板：<br><code id=installCmd>curl -sL "https://你的域名/install.sh?token=__TOKEN__" | bash -s -- 机器名</code><button id=copyBtn onclick="navigator.clipboard.writeText(document.getElementById('installCmd').textContent).then(()=>this.textContent='已复制')">复制</button></div><div class=overview id=ov></div><div class=panel id=rank></div><div class=panel id=trend></div><div class=note>月流量自装面板起算；各台按各自周期重置（在 panel.py 顶部 RESET_DAY/QUOTA_GB/EXPIRY 里填）</div><div class=grid id=g></div>
+body.light{background:#f1f5f9;color:#0f172a}body.light .card,body.light .panel,body.light .overview,body.light h1{background:rgba(255,255,255,.85);color:#0f172a}body.green{background:#052e16}body.purple{background:#2e1065}</style></head><body><h1>🌸 服务器监控 <small id=t style="color:#f472b6"></small></h1><button class=addbtn onclick="addSrv()">＋ 添加服务器</button><button class=addbtn onclick="cycleTheme()">🎨 换UI</button><div class=install id=installBox style="display:none">新机 root 执行这条命令，装好自动出现在面板：<br><code id=installCmd>curl -sL "https://你的域名/install.sh?token=__TOKEN__" | bash -s -- 机器名</code><button id=copyBtn onclick="navigator.clipboard.writeText(document.getElementById('installCmd').textContent).then(()=>this.textContent='已复制')">复制</button></div><div class=overview id=ov></div><div class=panel id=rank></div><div class=panel id=trend></div><div class=note>月流量自装面板起算；各台按各自周期重置（在 panel.py 顶部 RESET_DAY/QUOTA_GB/EXPIRY 里填）</div><div class=grid id=g></div>
 <script>
 const fmt=b=>b>1e12?(b/1e12).toFixed(2)+'TB':b>1e9?(b/1e9).toFixed(1)+'GB':(b/1e6).toFixed(0)+'MB';
 const rate=b=>b>1e6?(b/1e6).toFixed(1)+' MB/s':(b/1e3).toFixed(0)+' KB/s';
@@ -189,7 +189,7 @@ ${cell('▩','硬盘',pct(s.disk_used,s.disk_total)+'%',pct(s.disk_used,s.disk_t
 <div class=foot><span>运行 ${Math.floor(s.uptime/86400)} 天 ${Math.floor(s.uptime%86400/3600)} 时</span><span>累计 ${fmt(s.rx+s.tx)}</span></div>
 <pre style="display:none">${s.trace||''}</pre></div>`}).join('')}
 load();setInterval(load,30000)
-</script></body></html>"""
+function cycleTheme(){let t=["","light","green","purple"],c=document.body.className,i=(t.indexOf(c)+1)%t.length;document.body.className=t[i];localStorage.theme=t[i]}document.body.className=localStorage.theme||"";</script></body></html>"""
 class H(BaseHTTPRequestHandler):
     def log_message(self,*a): pass
     def auth(self):
