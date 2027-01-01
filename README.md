@@ -29,3 +29,14 @@ systemctl daemon-reload && systemctl enable --now monitor-panel
 - 60 秒上报一次：CPU/内存/磁盘/流量/三网延迟/解锁徽章/IP 风险。
 - 流量：卡片按账单周期，排行/总览按自然月。
 - TOKEN/PASS 只放 systemd 环境变量，别发给别人。
+
+![预览](preview.png)
+
+## 一键安装
+```bash
+curl -sL https://raw.githubusercontent.com/hfy888888/monitor-panel/main/onekey.sh | bash
+```
+## 删除
+```bash
+curl -sL https://raw.githubusercontent.com/hfy888888/monitor-panel/main/uninstall.sh | bash
+```
